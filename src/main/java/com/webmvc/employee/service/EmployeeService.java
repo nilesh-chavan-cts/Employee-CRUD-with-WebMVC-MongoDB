@@ -5,27 +5,37 @@ import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import com.webmvc.employee.dtos.EmployeeDTO;
 import com.webmvc.employee.entity.Employee;
 import com.webmvc.employee.repository.EmployeeRepository;
 
 @Service 
 public class EmployeeService {
 
-	private EmployeeRepository employeeRepository;
 	@Autowired
-	public EmployeeService(EmployeeRepository employeeRepository) {
-		super();
-		this.employeeRepository = employeeRepository;
-	}
+	private EmployeeRepository employeeRepository;
+	
+
 	
 	public List<Employee>getAllEmployee(){
 		
 		return employeeRepository.getAllEmployee();
 	}
 	
-	public Employee addEmployee(Employee employee) {
+	public Employee addEmployee(EmployeeDTO dto) {
 		
-		return employeeRepository.addEmployee(employee);
+		Employee emp = new Employee();
+		emp.setAddress(dto.getAddress());
+		emp.setDataOfBirth(dto.getDataOfBirth());
+		emp.setDept(dto.getDept());
+		emp.setEmail(dto.getEmail());
+		emp.setFirstName(dto.getFirstName());
+		emp.setGender(dto.getGender());
+		emp.setGender(dto.getGender());
+		emp.setLastName(dto.getLastName());
+		emp.setRole(dto.getRole());
+		emp.setSalary(dto.getSalary());
+		return employeeRepository.addEmployee(emp);
 	}
 	
 	public Employee getEmployeeByEmail(String email) {
@@ -46,5 +56,13 @@ public class EmployeeService {
 		 emp.setGender(employee.getGender());
 		 
 		return employeeRepository.addEmployee(employee);
+		
+	}
+	
+	public void deleteEmployee(String email) {
+		
+		Employee employee= employeeRepository.findEmployeeByEmail(email);
+		System.out.println("----------------------------------------------------------------------------------------------");
+		employeeRepository.deleteEmployee(employee);
 	}
 }
