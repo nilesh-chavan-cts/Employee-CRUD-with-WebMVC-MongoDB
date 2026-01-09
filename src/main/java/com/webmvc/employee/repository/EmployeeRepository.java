@@ -35,8 +35,4 @@ public class EmployeeRepository {
 
 	    return mongoTemplate.findOne(query, Employee.class);
 	}
-	public void deleteEmployee(Employee employee) {
-	
-		mongoTemplate.remove(employee);
-	}
 }

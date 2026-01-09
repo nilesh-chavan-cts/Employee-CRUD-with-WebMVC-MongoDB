@@ -1,9 +1,0 @@
-/home/cts-09/Java MVC Project/EmployeeCRUD/src/main/java/com/webmvc/employee/MainApplication.java
-/home/cts-09/Java MVC Project/EmployeeCRUD/src/main/java/com/webmvc/employee/aop/appLogger.java
-/home/cts-09/Java MVC Project/EmployeeCRUD/src/main/java/com/webmvc/employee/config/MongoConfig.java
-/home/cts-09/Java MVC Project/EmployeeCRUD/src/main/java/com/webmvc/employee/controller/EmployeeController.java
-/home/cts-09/Java MVC Project/EmployeeCRUD/src/main/java/com/webmvc/employee/dtos/EmployeeDTO.java
-/home/cts-09/Java MVC Project/EmployeeCRUD/src/main/java/com/webmvc/employee/entity/Employee.java
-/home/cts-09/Java MVC Project/EmployeeCRUD/src/main/java/com/webmvc/employee/exception/GlobalException.java
-/home/cts-09/Java MVC Project/EmployeeCRUD/src/main/java/com/webmvc/employee/repository/EmployeeRepository.java
-/home/cts-09/Java MVC Project/EmployeeCRUD/src/main/java/com/webmvc/employee/service/EmployeeService.java
