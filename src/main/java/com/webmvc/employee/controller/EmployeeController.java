@@ -1,14 +1,18 @@
 package com.webmvc.employee.controller;
 
+import javax.validation.Valid;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
+import com.webmvc.employee.dtos.EmployeeDTO;
 import com.webmvc.employee.entity.Employee;
 import com.webmvc.employee.service.EmployeeService;
 
@@ -25,18 +29,20 @@ public class EmployeeController {
     @GetMapping("/register-employee")
     public String getRegisterPage(Model model) {
     	
-        model.addAttribute("employeeData", new Employee());
-        System.out.println("this is model "+"------------------------------------------------------------------------------");
+        model.addAttribute("employeeData", new EmployeeDTO());
         return "register_employee";
     }
 
     @PostMapping("/employee-save")
-    public String submitRegisterPage(@ModelAttribute("employeeData") Employee employee,Model model) {
+    public String submitRegisterPage(@Valid @ModelAttribute("employeeData") EmployeeDTO employee,BindingResult result,Model model) {
 
-    	System.out.println(employee+"------------------------------------------------------------------------------");
+    	if( result.hasErrors()) {
+    		return "register_employee";
+    	}
     	employeeService.addEmployee(employee);
     	model.addAttribute("employeeList", employeeService.getAllEmployee());
-    	System.out.println(employeeService.getAllEmployee());
+    	
+    	
         return "employeeDashBoard";
     }
     
@@ -51,7 +57,6 @@ public class EmployeeController {
     public String updateEmployeePage(@RequestParam("email") String email,Model model) {
     	
     	this.email = email;
-        System.out.println(email+"---------------------------------email");
         Employee employee = employeeService.getEmployeeByEmail(email);
         model.addAttribute("employeeData", employee);
         return "updateEmployee";
@@ -64,11 +69,12 @@ public class EmployeeController {
     	return "employeeDashBoard";
     }
     
-    @PostMapping("/employee/delete/${email}")
+    @PostMapping("/employee/delete/{email}")
     public String deleteEmployee(@PathVariable String email) {
-    	
-    	System.out.println(email);
-    	return "employeeDashBoard";
+    	System.out.println("Email"+email);
+        employeeService.deleteEmployee(email);
+        return "redirect:/dashboard";
     }
+
 
 }
